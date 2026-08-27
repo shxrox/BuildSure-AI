@@ -1,4 +1,5 @@
 
+
 import {
   BrowserRouter,
   Routes,
@@ -48,9 +49,18 @@ function AppRoutes() {
           }
         />
 
+        {/* Shared workspaces are public via token, so they remain open */}
         <Route path="/projects/:id/shared-workspace" element={<SharedWorkspace />} />
 
-        <Route path="/projects/:id" element={<ProjectWorkspace />}>
+        {/* FIXED: Protected Project Workspace Route */}
+        <Route
+          path="/projects/:id"
+          element={
+            <RoleRoute allowedRoles={["HOMEOWNER", "CONTRACTOR", "ADMIN"]}>
+              <ProjectWorkspace />
+            </RoleRoute>
+          }
+        >
           <Route index element={<ProjectOverview />} />
           <Route path="floor-plan" element={<FloorPlanPage />} />
           <Route path="boq" element={<BOQPage />} />

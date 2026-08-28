@@ -79,6 +79,46 @@ export default function AiRenderStudio(): React.JSX.Element {
   /* ============================================================
      GENERATE 2D BLUEPRINT
      ============================================================ */
+  // const handleGenerate = async () => {
+  //   if (!selectedImage) {
+  //     alert("Please upload or draw a floor plan first.");
+  //     return;
+  //   }
+
+  //   setLoading(true);
+  //   setOutputImage("");
+
+  //   const formData = new FormData();
+  //   formData.append("file", selectedImage);
+
+  //   // Simple 2D prompts — backend will use these
+  //   formData.append(
+  //     "prompt",
+  //     "2D architectural floor plan, top-down view, clean CAD blueprint, black lines, white background, simple furniture symbols, flat vector style, no 3D, no perspective"
+  //   );
+  //   formData.append(
+  //     "negative_prompt",
+  //     "3D render, perspective, isometric, photorealistic, shadows, depth, wood texture, brown floor, exterior, sky, people, blurry, watermark, text, logo"
+  //   );
+  //   formData.append("steps", "25");
+
+  //   try {
+  //     const res = await fetch("https://unremovable-dully-connor.ngrok-free.dev/generate-render", {
+  //       method: "POST",
+  //       body: formData,
+  //     });
+
+  //     if (!res.ok) throw new Error("Generation failed");
+
+  //     const blob = await res.blob();
+  //     setOutputImage(URL.createObjectURL(blob));
+  //   } catch (err) {
+  //     console.error(err);
+  //     alert("AI service error. Make sure your Colab backend is running.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
   const handleGenerate = async () => {
     if (!selectedImage) {
       alert("Please upload or draw a floor plan first.");
@@ -91,16 +131,16 @@ export default function AiRenderStudio(): React.JSX.Element {
     const formData = new FormData();
     formData.append("file", selectedImage);
 
-    // Simple 2D prompts — backend will use these
+    // Rich textured furniture & flooring prompt matching your reference image
     formData.append(
       "prompt",
-      "2D architectural floor plan, top-down view, clean CAD blueprint, black lines, white background, simple furniture symbols, flat vector style, no 3D, no perspective"
+      "Top-down 2D architectural interior design floor plan, fully furnished blueprint layout, wooden floor texture in bedrooms, ceramic tile floor in kitchen and living room, detailed double beds, desks, kitchen counters, sofa sectional, dining table, crisp clean structural walls, professional architectural visualization."
     );
     formData.append(
       "negative_prompt",
-      "3D render, perspective, isometric, photorealistic, shadows, depth, wood texture, brown floor, exterior, sky, people, blurry, watermark, text, logo"
+      "3D render, perspective view, isometric view, realistic photography, people, exterior landscape, blurry, low quality, dark shadows"
     );
-    formData.append("steps", "25");
+    formData.append("steps", "30");
 
     try {
       const res = await fetch("https://unremovable-dully-connor.ngrok-free.dev/generate-render", {
